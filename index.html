@@ -1,0 +1,309 @@
+<!-- index.html -->
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Telemedicine Access — Nabha</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <style>
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in {
+            animation: fadeIn 0.5s ease-in;
+        }
+        .fade-in-on-scroll {
+            opacity: 0;
+            transition: opacity 0.6s ease-in;
+        }
+        .fade-in-on-scroll.opacity-100 {
+            opacity: 1;
+        }
+        .flip-card {
+            perspective: 1000px;
+        }
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+        }
+        .flip-card-inner.flipped {
+            transform: rotateY(180deg);
+        }
+        .flip-card-front, .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 0.5rem;
+        }
+        .flip-card-back {
+            transform: rotateY(180deg);
+        }
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+        }
+        .animate-shake {
+            animation: shake 0.5s;
+        }
+        [data-theme="dark"] body {
+            background-color: #111827;
+            color: #f9fafb;
+        }
+        [data-theme="dark"] .bg-white {
+            background-color: #1f2937;
+        }
+    </style>
+</head>
+<body class="bg-blue-50 min-h-screen">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-md sticky top-0 z-40">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center gap-2">
+                    <span class="text-3xl">🏥</span>
+                    <h1 class="text-2xl font-bold text-blue-600">Telemedicine Access — Nabha</h1>
+                </div>
+                <div class="hidden md:flex gap-4">
+                    <a href="index.html" class="text-blue-600 font-semibold">Home</a>
+                    <a href="records.html" class="text-gray-700 hover:text-blue-600">Records</a>
+                    <a href="medicines.html" class="text-gray-700 hover:text-blue-600">Medicines</a>
+                    <a href="help.html" class="text-gray-700 hover:text-blue-600">Help</a>
+                </div>
+                <button class="md:hidden text-2xl" id="mobile-menu-btn" aria-label="Menu">☰</button>
+            </div>
+            <div id="mobile-menu" class="hidden md:hidden mt-4 space-y-2">
+                <a href="records.html" class="block py-2 text-gray-700 hover:text-blue-600">Records</a>
+                <a href="medicines.html" class="block py-2 text-gray-700 hover:text-blue-600">Medicines</a>
+                <a href="help.html" class="block py-2 text-gray-700 hover:text-blue-600">Help</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section with Typing Animation -->
+    <section class="container mx-auto px-4 py-16 text-center">
+        <div class="max-w-4xl mx-auto">
+            <h2 class="text-5xl md:text-6xl font-bold text-blue-800 mb-4">
+                Welcome to <span class="text-green-600">Nabha</span> Telemedicine
+            </h2>
+            <p class="text-xl text-gray-700 mb-6">
+                Your health records, medicines, and consultations — 
+                <span id="typing-text" class="text-blue-600 font-semibold"></span>
+            </p>
+            <div class="flex flex-wrap justify-center gap-4">
+                <a href="records.html" class="bg-blue-600 text-white px-8 py-3 rounded-lg hover:bg-blue-700 transition-colors font-semibold">
+                    View Records
+                </a>
+                <a href="medicines.html" class="bg-green-600 text-white px-8 py-3 rounded-lg hover:bg-green-700 transition-colors font-semibold">
+                    Find Medicines
+                </a>
+                <a href="help.html" class="bg-purple-600 text-white px-8 py-3 rounded-lg hover:bg-purple-700 transition-colors font-semibold">
+                    Get Help
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Cards Section -->
+    <section class="container mx-auto px-4 py-12">
+        <div class="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+            <!-- Digital Health Records Card (Flip on Hover) -->
+            <div class="flip-card h-64">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front bg-white rounded-lg shadow-lg p-6 flex flex-col justify-center items-center cursor-pointer">
+                        <div class="text-5xl mb-4">📋</div>
+                        <h3 class="text-2xl font-bold text-blue-800 mb-2">Digital Health Records</h3>
+                        <p class="text-gray-600 text-center">Access your medical history instantly</p>
+                    </div>
+                    <div class="flip-card-back bg-blue-600 text-white rounded-lg shadow-lg p-6 flex flex-col justify-center items-center">
+                        <h3 class="text-2xl font-bold mb-4">Features</h3>
+                        <ul class="text-left space-y-2">
+                            <li>✓ Search by Patient ID</li>
+                            <li>✓ Save offline</li>
+                            <li>✓ QR Code generation</li>
+                            <li>✓ Voice search</li>
+                        </ul>
+                        <a href="records.html" class="mt-4 bg-white text-blue-600 px-6 py-2 rounded-lg font-semibold hover:bg-gray-100">
+                            Explore →
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Medicine Finder Card (Flip with features + pulse/shake) -->
+            <div class="flip-card h-64" id="medicine-card" role="button" tabindex="0" aria-label="Open Medicine Finder">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front bg-white rounded-lg shadow-lg p-6 flex flex-col justify-center items-center cursor-pointer">
+                        <div class="text-5xl mb-4">💊</div>
+                        <h3 class="text-2xl font-bold text-green-800 mb-2">Medicine Finder</h3>
+                        <p class="text-gray-600 text-center mb-4">Check availability and stock</p>
+                        <div id="stock-indicator" class="text-sm font-semibold">
+                            <span class="text-green-600">In Stock</span>
+                        </div>
+                    </div>
+                    <div class="flip-card-back bg-green-600 text-white rounded-lg shadow-lg p-6 flex flex-col justify-center items-center">
+                        <h3 class="text-2xl font-bold mb-4">Features</h3>
+                        <ul class="text-left space-y-2">
+                            <li>✓ Search by name or category</li>
+                            <li>✓ Live stock & price updates</li>
+                            <li>✓ Pharmacy contact details</li>
+                            <li>✓ Nearby pharmacy list</li>
+                        </ul>
+                        <a href="medicines.html" class="mt-4 bg-white text-green-700 px-6 py-2 rounded-lg font-semibold hover:bg-gray-100">
+                            Explore Medicines →
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Telemedicine Help Card (Flip with features + modal) -->
+            <div class="flip-card h-64" id="help-card" role="button" tabindex="0" aria-label="Open Telemedicine Help">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front bg-white rounded-lg shadow-lg p-6 flex flex-col justify-center items-center cursor-pointer">
+                        <div class="text-5xl mb-4">🩺</div>
+                        <h3 class="text-2xl font-bold text-purple-800 mb-2">Telemedicine Help</h3>
+                        <p class="text-gray-600 text-center">Book appointments & get support</p>
+                    </div>
+                    <div class="flip-card-back bg-purple-600 text-white rounded-lg shadow-lg p-6 flex flex-col justify-center items-center">
+                        <h3 class="text-2xl font-bold mb-4">How We Help</h3>
+                        <ul class="text-left space-y-2">
+                            <li>✓ Live doctor carousel</li>
+                            <li>✓ Appointment booking modal</li>
+                            <li>✓ FAQ & self-help guides</li>
+                            <li>✓ Contact center info</li>
+                        </ul>
+                        <button class="mt-4 bg-white text-purple-700 px-6 py-2 rounded-lg font-semibold hover:bg-gray-100 open-help-center">
+                            Open Help Center
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="container mx-auto px-4 py-12 bg-white mt-12 rounded-lg shadow-md">
+        <h2 class="text-3xl font-bold text-center text-blue-800 mb-8">Our Services</h2>
+        <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div class="text-center fade-in-on-scroll">
+                <div class="text-4xl mb-3">🔍</div>
+                <h3 class="font-semibold text-lg mb-2">Quick Search</h3>
+                <p class="text-gray-600">Find records and medicines instantly</p>
+            </div>
+            <div class="text-center fade-in-on-scroll">
+                <div class="text-4xl mb-3">💾</div>
+                <h3 class="font-semibold text-lg mb-2">Offline Access</h3>
+                <p class="text-gray-600">Save records for offline viewing</p>
+            </div>
+            <div class="text-center fade-in-on-scroll">
+                <div class="font-semibold text-lg mb-2">📱</div>
+                <h3 class="font-semibold text-lg mb-2">Mobile Friendly</h3>
+                <p class="text-gray-600">Works on all devices</p>
+            </div>
+            <div class="text-center fade-in-on-scroll">
+                <div class="text-4xl mb-3">🔒</div>
+                <h3 class="font-semibold text-lg mb-2">Secure & Private</h3>
+                <p class="text-gray-600">Your data stays on your device</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Help Modal -->
+    <div id="help-modal" class="hidden fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-lg max-w-md w-full p-6 relative">
+            <button id="close-modal" class="absolute top-4 right-4 text-2xl text-gray-500 hover:text-gray-700" aria-label="Close">×</button>
+            <h3 class="text-2xl font-bold text-purple-800 mb-4">Telemedicine Help</h3>
+            <p class="text-gray-700 mb-4">Get assistance with:</p>
+            <ul class="list-disc list-inside space-y-2 text-gray-600 mb-6">
+                <li>Booking appointments</li>
+                <li>Finding doctors</li>
+                <li>Understanding your records</li>
+                <li>Medicine information</li>
+            </ul>
+            <a href="help.html" class="block w-full bg-purple-600 text-white text-center py-3 rounded-lg hover:bg-purple-700 transition-colors font-semibold">
+                Open Help Center
+            </a>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-blue-800 text-white mt-16 py-8">
+        <div class="container mx-auto px-4 text-center">
+            <p>&copy; 2024 Telemedicine Access — Nabha. All rights reserved.</p>
+            <p class="mt-2 text-blue-200">Serving the community with digital healthcare solutions</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="app.js"></script>
+    <script>
+        // Initialize typing animation
+        $(document).ready(function() {
+            const phrases = [
+                "all in one place.",
+                "accessible 24/7.",
+                "secure and private.",
+                "designed for you."
+            ];
+            typingAnimation('#typing-text', phrases, 80);
+
+            // Initialize card flip
+            initializeCardFlip();
+
+            // Medicine card animation (pulse/shake)
+            let stockStatus = true;
+            setInterval(function() {
+                const cardFront = $('#medicine-card .flip-card-front');
+                if (stockStatus) {
+                    pulseAnimation(cardFront);
+                } else {
+                    shakeAnimation(cardFront);
+                }
+                stockStatus = !stockStatus;
+            }, 3000);
+
+            // Medicine card click/keyboard interaction
+            $('#medicine-card').on('click keypress', function(e) {
+                if (e.type === 'click' || e.key === 'Enter' || e.key === ' ') {
+                    window.location.href = 'medicines.html';
+                }
+            });
+
+            // Telemedicine help card interactions
+            $('#help-card').on('click keypress', function(e) {
+                if (e.type === 'click' || e.key === 'Enter' || e.key === ' ') {
+                    $('#help-modal').removeClass('hidden').addClass('flex');
+                }
+            });
+            $('.open-help-center').on('click', function(e) {
+                e.stopPropagation();
+                $('#help-modal').removeClass('hidden').addClass('flex');
+            });
+
+            // Help card modal
+            $('#help-card').on('click', function() {
+                $('#help-modal').removeClass('hidden').addClass('flex');
+            });
+
+            $('#close-modal, #help-modal').on('click', function(e) {
+                if (e.target === this || $(e.target).attr('id') === 'close-modal') {
+                    $('#help-modal').addClass('hidden').removeClass('flex');
+                }
+            });
+
+            // Mobile menu toggle
+            $('#mobile-menu-btn').on('click', function() {
+                $('#mobile-menu').toggle();
+            });
+        });
+    </script>
+</body>
+</html>
+

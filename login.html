@@ -1,0 +1,136 @@
+<!-- login.html -->
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login — Telemedicine Access Nabha</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <style>
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in {
+            animation: fadeIn 0.5s ease-in;
+        }
+        [data-theme="dark"] body {
+            background-color: #111827;
+            color: #f9fafb;
+        }
+        [data-theme="dark"] .bg-white {
+            background-color: #1f2937;
+        }
+    </style>
+</head>
+<body class="bg-blue-50 min-h-screen flex items-center justify-center">
+    <div class="max-w-md w-full mx-4">
+        <div class="bg-white shadow-xl rounded-xl p-8 animate-fade-in">
+            <div class="flex items-center justify-center mb-6">
+                <span class="text-4xl mr-2">🏥</span>
+                <h1 class="text-2xl font-bold text-blue-700">Telemedicine Access — Nabha</h1>
+            </div>
+            <h2 class="text-xl font-semibold text-gray-800 mb-4 text-center">Secure Login</h2>
+            <p class="text-sm text-gray-600 mb-6 text-center">
+                Use the default credentials:<br>
+                <span class="font-mono">Username: <strong>admin</strong></span>,
+                <span class="font-mono">Password: <strong>nabha123</strong></span>
+            </p>
+
+            <form id="login-form" class="space-y-4" aria-label="Login form">
+                <div>
+                    <label for="username" class="block text-sm font-semibold mb-1">Username</label>
+                    <input
+                        id="username"
+                        name="username"
+                        type="text"
+                        required
+                        autocomplete="username"
+                        class="w-full border-2 border-blue-200 rounded-lg px-3 py-2 focus:outline-none focus:border-blue-500"
+                        placeholder="Enter username"
+                    >
+                </div>
+                <div>
+                    <label for="password" class="block text-sm font-semibold mb-1">Password</label>
+                    <input
+                        id="password"
+                        name="password"
+                        type="password"
+                        required
+                        autocomplete="current-password"
+                        class="w-full border-2 border-blue-200 rounded-lg px-3 py-2 focus:outline-none focus:border-blue-500"
+                        placeholder="Enter password"
+                    >
+                </div>
+                <button
+                    type="submit"
+                    class="w-full bg-blue-600 text-white py-2.5 rounded-lg font-semibold hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-400 focus:ring-offset-2 focus:ring-offset-blue-50"
+                >
+                    Login
+                </button>
+            </form>
+
+            <p id="login-error" class="mt-4 text-sm text-red-600 hidden" role="alert">
+                Invalid username or password. Please try again.
+            </p>
+
+            <p class="mt-6 text-center text-sm text-gray-600">
+                After login you will be redirected to the
+                <a href="index.html" class="text-blue-600 hover:underline font-semibold">Home page</a>.
+            </p>
+        </div>
+        <p class="mt-4 text-center text-xs text-gray-500">
+            &copy; 2024 Telemedicine Access — Nabha
+        </p>
+    </div>
+
+    <!-- Global utilities (theme, toasts, etc.) -->
+    <script src="app.js"></script>
+    <script>
+        // Simple front-end login with default credentials
+        // Default username: admin
+        // Default password: nabha123
+        const DEFAULT_USERNAME = 'admin';
+        const DEFAULT_PASSWORD = 'nabha123';
+
+        $(document).ready(function () {
+            // If already logged in, optionally redirect to home
+            const loggedIn = localStorage.getItem('nabhaLoggedIn') === 'true';
+            if (loggedIn) {
+                // Uncomment the next line if you want auto‑redirect for logged-in users:
+                // window.location.href = 'index.html';
+            }
+
+            $('#login-form').on('submit', function (e) {
+                e.preventDefault();
+                const username = $('#username').val().trim();
+                const password = $('#password').val().trim();
+
+                if (username === DEFAULT_USERNAME && password === DEFAULT_PASSWORD) {
+                    // Mark as logged in in localStorage
+                    localStorage.setItem('nabhaLoggedIn', 'true');
+                    localStorage.setItem('nabhaUser', JSON.stringify({ username }));
+
+                    if (typeof showToast === 'function') {
+                        showToast('Login successful. Welcome, ' + username + '!', 'success');
+                    }
+
+                    $('#login-error').addClass('hidden');
+                    // Redirect to home page
+                    setTimeout(function () {
+                        window.location.href = 'index.html';
+                    }, 500);
+                } else {
+                    $('#login-error').removeClass('hidden');
+                    if (typeof showToast === 'function') {
+                        showToast('Invalid username or password', 'error');
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
+
+

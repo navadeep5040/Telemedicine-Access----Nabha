@@ -1,0 +1,469 @@
+<!-- help.html -->
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Telemedicine Help — Telemedicine Access Nabha</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <style>
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in {
+            animation: fadeIn 0.5s ease-in;
+        }
+        .doctor-card {
+            min-width: 280px;
+        }
+        [data-theme="dark"] body {
+            background-color: #111827;
+            color: #f9fafb;
+        }
+        [data-theme="dark"] .bg-white {
+            background-color: #1f2937;
+        }
+    </style>
+</head>
+<body class="bg-blue-50 min-h-screen">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-md sticky top-0 z-40">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center gap-2">
+                    <span class="text-3xl">🏥</span>
+                    <a href="index.html" class="text-2xl font-bold text-blue-600">Telemedicine Access — Nabha</a>
+                </div>
+                <div class="hidden md:flex gap-4">
+                    <a href="index.html" class="text-gray-700 hover:text-blue-600">Home</a>
+                    <a href="records.html" class="text-gray-700 hover:text-blue-600">Records</a>
+                    <a href="medicines.html" class="text-gray-700 hover:text-blue-600">Medicines</a>
+                    <a href="help.html" class="text-blue-600 font-semibold">Help</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container mx-auto px-4 py-8">
+        <h1 class="text-4xl font-bold text-blue-800 mb-8 text-center">Telemedicine Help Center</h1>
+        
+        <!-- Chatbot Widget -->
+        <div id="chatbot-widget" class="fixed bottom-24 right-6 w-80 md:w-96 bg-white rounded-lg shadow-2xl z-50 flex flex-col hidden">
+            <div class="bg-blue-600 text-white p-4 rounded-t-lg flex justify-between items-center">
+                <h3 class="font-semibold">💬 Telemedicine Assistant</h3>
+                <button id="chat-close-btn" class="text-white hover:text-gray-200" aria-label="Close chat">×</button>
+            </div>
+            <div id="chat-messages" class="flex-1 p-4 overflow-y-auto h-96 bg-gray-50">
+                <!-- Chat messages will appear here -->
+            </div>
+            <div class="p-4 border-t bg-white">
+                <div class="flex gap-2">
+                    <input 
+                        type="text" 
+                        id="chat-input" 
+                        placeholder="Type your message..." 
+                        class="flex-1 border rounded-lg px-3 py-2 focus:outline-none focus:border-blue-500"
+                        aria-label="Chat input"
+                    >
+                    <button 
+                        id="chat-send-btn" 
+                        class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors"
+                        aria-label="Send message"
+                    >
+                        Send
+                    </button>
+                </div>
+                <button onclick="clearChatHistory()" class="text-xs text-gray-500 mt-2 hover:text-gray-700">
+                    Clear History
+                </button>
+            </div>
+        </div>
+
+        <!-- Chat Toggle Button -->
+        <button id="chat-toggle-btn" class="fixed bottom-6 right-6 bg-blue-600 text-white rounded-full p-4 shadow-lg hover:bg-blue-700 transition-all z-40" aria-label="Open chat">
+            <span class="text-2xl">💬</span>
+        </button>
+
+        <!-- Doctor Carousel -->
+        <div class="bg-white rounded-lg shadow-lg p-6 mb-12">
+            <h2 class="text-3xl font-bold text-blue-800 mb-6 text-center">Our Doctors</h2>
+            <div class="flex gap-6 overflow-x-auto pb-4" id="doctor-carousel" style="scroll-behavior: smooth;">
+                <!-- Doctor cards will be inserted here -->
+            </div>
+            <div class="flex justify-center gap-2 mt-4 mb-8">
+                <button id="prev-doctor" class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700">← Previous</button>
+                <button id="next-doctor" class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700">Next →</button>
+            </div>
+
+            <!-- Manual Add Doctor Form -->
+            <div class="mt-4 border-t pt-6">
+                <h3 class="text-xl font-semibold text-blue-800 mb-4">Add a Doctor Manually</h3>
+                <p class="text-sm text-gray-600 mb-3">
+                    Fill this form to add your own doctor profile. It will appear in the carousel and be saved on this device.
+                </p>
+                <form id="add-doctor-form" class="grid md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-semibold mb-1">Doctor Name</label>
+                        <input id="doc-name" type="text" class="w-full border rounded-lg px-3 py-2" placeholder="Dr. Name" required>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold mb-1">Specialization</label>
+                        <input id="doc-specialty" type="text" class="w-full border rounded-lg px-3 py-2" placeholder="e.g. Cardiologist" required>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold mb-1">Availability</label>
+                        <input id="doc-availability" type="text" class="w-full border rounded-lg px-3 py-2" placeholder="Mon-Fri, 10 AM - 4 PM" required>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold mb-1">Experience</label>
+                        <input id="doc-experience" type="text" class="w-full border rounded-lg px-3 py-2" placeholder="10 years" required>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold mb-1">Icon (optional)</label>
+                        <input id="doc-icon" type="text" class="w-full border rounded-lg px-3 py-2" placeholder="👨‍⚕️ or 👩‍⚕️">
+                    </div>
+                    <div class="flex items-end">
+                        <button type="submit" class="w-full bg-green-600 text-white py-2 rounded-lg hover:bg-green-700">
+                            ➕ Add Doctor
+                        </button>
+                    </div>
+                </form>
+                <p class="text-xs text-gray-500 mt-2">
+                    Doctors you add are stored in your browser (localStorage). Clearing browser data will remove them.
+                </p>
+            </div>
+        </div>
+
+        <!-- FAQ Section -->
+        <div class="bg-white rounded-lg shadow-lg p-6 mb-12">
+            <h2 class="text-3xl font-bold text-blue-800 mb-6 text-center">Frequently Asked Questions</h2>
+            <div id="faq-list" class="space-y-4">
+                <div class="border-l-4 border-blue-500 pl-4">
+                    <h3 class="font-semibold text-lg mb-2">How do I search for my health record?</h3>
+                    <p class="text-gray-700">Go to the Records page and enter your Patient ID in the search box. You can also use voice search by clicking the microphone icon.</p>
+                </div>
+                <div class="border-l-4 border-green-500 pl-4">
+                    <h3 class="font-semibold text-lg mb-2">Can I save records offline?</h3>
+                    <p class="text-gray-700">Yes! After finding a record, click the "Save Offline" button. The record will be stored on your device and accessible even without internet.</p>
+                </div>
+                <div class="border-l-4 border-purple-500 pl-4">
+                    <h3 class="font-semibold text-lg mb-2">How do I book an appointment?</h3>
+                    <p class="text-gray-700">Scroll to the doctor carousel above, select your preferred doctor, and click "Book Appointment". Fill in the details and confirm.</p>
+                </div>
+                <div class="border-l-4 border-red-500 pl-4">
+                    <h3 class="font-semibold text-lg mb-2">How do I check medicine availability?</h3>
+                    <p class="text-gray-700">Visit the Medicines page to search by name or category. Stock levels, prices, and pharmacy contact details are shown for each item.</p>
+                </div>
+                <div class="border-l-4 border-yellow-500 pl-4">
+                    <h3 class="font-semibold text-lg mb-2">Who can update pharmacy stock?</h3>
+                    <p class="text-gray-700">Authorized pharmacy staff can log in using the Pharmacy Login button on the Medicines page. Once authenticated, they can add medicines and edit stock in real time.</p>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Contact Information -->
+        <div class="bg-blue-800 text-white rounded-lg shadow-lg p-6 text-center">
+            <h2 class="text-2xl font-bold mb-4">Need More Help?</h2>
+            <p class="mb-4">Contact us for additional assistance</p>
+            <div class="flex flex-wrap justify-center gap-6">
+                <div>
+                    <p class="font-semibold">📞 Phone</p>
+                    <p>+91-98765-43210</p>
+                </div>
+                <div>
+                    <p class="font-semibold">📧 Email</p>
+                    <p>help@nabhatelemedicine.in</p>
+                </div>
+                <div>
+                    <p class="font-semibold">🕒 Hours</p>
+                    <p>9:00 AM - 9:00 PM</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Booking Modal -->
+    <div id="booking-modal" class="hidden fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-lg max-w-md w-full p-6">
+            <button class="float-right text-2xl text-gray-500 hover:text-gray-700" onclick="$('#booking-modal').addClass('hidden')">×</button>
+            <h3 class="text-2xl font-bold mb-4">Book Appointment</h3>
+            <form id="booking-form" class="space-y-4" onsubmit="handleBookingSubmit(event)">
+                <div>
+                    <label class="block text-sm font-semibold mb-1">Doctor</label>
+                    <input type="text" id="booking-doctor" class="w-full border rounded-lg px-3 py-2" readonly>
+                </div>
+                <div>
+                    <label class="block text-sm font-semibold mb-1">Patient Name</label>
+                    <input type="text" id="booking-patient-name" class="w-full border rounded-lg px-3 py-2" required>
+                </div>
+                <div>
+                    <label class="block text-sm font-semibold mb-1">Date</label>
+                    <input type="date" id="booking-date" class="w-full border rounded-lg px-3 py-2" required>
+                </div>
+                <div>
+                    <label class="block text-sm font-semibold mb-1">Time</label>
+                    <input type="time" id="booking-time" class="w-full border rounded-lg px-3 py-2" required>
+                </div>
+                <div>
+                    <label class="block text-sm font-semibold mb-1">Reason for Visit</label>
+                    <textarea id="booking-reason" class="w-full border rounded-lg px-3 py-2" rows="3"></textarea>
+                </div>
+                <div class="flex gap-3">
+                    <button type="submit" class="flex-1 bg-blue-600 text-white py-2 rounded-lg hover:bg-blue-700">Confirm Booking</button>
+                    <button type="button" class="flex-1 bg-gray-300 text-gray-700 py-2 rounded-lg hover:bg-gray-400" onclick="$('#booking-modal').addClass('hidden')">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-blue-800 text-white mt-16 py-8">
+        <div class="container mx-auto px-4 text-center">
+            <p>&copy; 2024 Telemedicine Access — Nabha. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="app.js"></script>
+    <script src="chatbot.js"></script>
+    <script>
+        // Our Doctors - expanded list with different specializations
+        const doctors = [
+            {
+                name: 'Dr. Priya Sharma',
+                specialty: 'Cardiologist',
+                availability: 'Mon-Fri, 10 AM - 4 PM',
+                experience: '15 years',
+                image: '👩‍⚕️'
+            },
+            {
+                name: 'Dr. Amit Patel',
+                specialty: 'General Physician',
+                availability: 'Mon-Sat, 9 AM - 6 PM',
+                experience: '12 years',
+                image: '👨‍⚕️'
+            },
+            {
+                name: 'Dr. Anjali Mehta',
+                specialty: 'Allergist',
+                availability: 'Tue-Thu, 11 AM - 5 PM',
+                experience: '10 years',
+                image: '👩‍⚕️'
+            },
+            {
+                name: 'Dr. Rohan Singh',
+                specialty: 'Pediatrician',
+                availability: 'Mon-Fri, 2 PM - 7 PM',
+                experience: '8 years',
+                image: '👨‍⚕️'
+            },
+            {
+                name: 'Dr. Kavita Joshi',
+                specialty: 'Gynecologist',
+                availability: 'Mon-Sat, 11 AM - 5 PM',
+                experience: '14 years',
+                image: '👩‍⚕️'
+            },
+            {
+                name: 'Dr. Harpreet Gill',
+                specialty: 'Orthopedic Surgeon',
+                availability: 'Tue-Sat, 9 AM - 1 PM',
+                experience: '11 years',
+                image: '👨‍⚕️'
+            },
+            {
+                name: 'Dr. Neha Kapoor',
+                specialty: 'Dermatologist',
+                availability: 'Mon-Fri, 12 PM - 6 PM',
+                experience: '9 years',
+                image: '👩‍⚕️'
+            },
+            {
+                name: 'Dr. Sameer Arora',
+                specialty: 'Neurologist',
+                availability: 'Wed-Sat, 10 AM - 3 PM',
+                experience: '16 years',
+                image: '👨‍⚕️'
+            },
+            {
+                name: 'Dr. Meera Nair',
+                specialty: 'Psychiatrist',
+                availability: 'Mon-Fri, 3 PM - 8 PM',
+                experience: '13 years',
+                image: '👩‍⚕️'
+            },
+            {
+                name: 'Dr. Vivek Malhotra',
+                specialty: 'ENT Specialist',
+                availability: 'Mon-Sat, 9 AM - 2 PM',
+                experience: '10 years',
+                image: '👨‍⚕️'
+            },
+            {
+                name: 'Dr. Suman Verma',
+                specialty: 'Ophthalmologist',
+                availability: 'Tue-Sun, 11 AM - 6 PM',
+                experience: '12 years',
+                image: '👩‍⚕️'
+            },
+            {
+                name: 'Dr. Arjun Bhatia',
+                specialty: 'Pulmonologist',
+                availability: 'Mon-Fri, 10 AM - 4 PM',
+                experience: '7 years',
+                image: '👨‍⚕️'
+            }
+        ];
+
+        let currentDoctorIndex = 0;
+
+        $(document).ready(function() {
+            loadCustomDoctors();
+            renderDoctors();
+            
+            $('#next-doctor').on('click', function() {
+                currentDoctorIndex = (currentDoctorIndex + 1) % doctors.length;
+                scrollToDoctor(currentDoctorIndex);
+            });
+            
+            $('#prev-doctor').on('click', function() {
+                currentDoctorIndex = (currentDoctorIndex - 1 + doctors.length) % doctors.length;
+                scrollToDoctor(currentDoctorIndex);
+            });
+
+            // Handle manual add doctor form
+            $('#add-doctor-form').on('submit', function(e) {
+                e.preventDefault();
+                const newDoctor = {
+                    name: $('#doc-name').val().trim(),
+                    specialty: $('#doc-specialty').val().trim(),
+                    availability: $('#doc-availability').val().trim(),
+                    experience: $('#doc-experience').val().trim(),
+                    image: $('#doc-icon').val().trim() || '👨‍⚕️',
+                    custom: true
+                };
+
+                if (!newDoctor.name || !newDoctor.specialty) {
+                    if (typeof showToast === 'function') {
+                        showToast('Please fill all required fields', 'error');
+                    }
+                    return;
+                }
+
+                // Save to localStorage
+                const customDoctors = getFromStorage('customDoctors', []);
+                customDoctors.push(newDoctor);
+                saveToStorage('customDoctors', customDoctors);
+
+                // Add to current list and re-render
+                doctors.push(newDoctor);
+                renderDoctors();
+
+                // Clear form
+                $('#add-doctor-form')[0].reset();
+
+                if (typeof showToast === 'function') {
+                    showToast('Doctor added successfully', 'success');
+                }
+            });
+        });
+
+        function renderDoctors() {
+            const doctorsHtml = doctors.map((doctor, index) => `
+                <div class="doctor-card bg-blue-50 rounded-lg p-6 text-center flex-shrink-0" data-doctor-index="${index}">
+                    <div class="text-6xl mb-4">${doctor.image}</div>
+                    <h3 class="text-xl font-bold text-blue-800 mb-2">${doctor.name}</h3>
+                    <p class="text-gray-600 mb-2">${doctor.specialty}</p>
+                    <p class="text-sm text-gray-500 mb-2">${doctor.experience} experience</p>
+                    <p class="text-sm text-blue-600 mb-4">${doctor.availability}</p>
+                    <button class="book-doctor-btn bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700 transition-colors w-full" data-doctor-name="${doctor.name}">
+                        📅 Book Appointment
+                    </button>
+                </div>
+            `).join('');
+            
+            $('#doctor-carousel').html(doctorsHtml);
+            
+            // Attach booking handlers
+            $('.book-doctor-btn').on('click', function() {
+                const doctorName = $(this).data('doctor-name');
+                showBookingModal(doctorName);
+            });
+        }
+
+        // Load any doctors the user has manually added before (from localStorage)
+        function loadCustomDoctors() {
+            const customDoctors = getFromStorage('customDoctors', []);
+            if (Array.isArray(customDoctors) && customDoctors.length > 0) {
+                customDoctors.forEach(d => doctors.push(d));
+            }
+        }
+
+        function scrollToDoctor(index) {
+            const carousel = $('#doctor-carousel');
+            const card = $(`.doctor-card[data-doctor-index="${index}"]`);
+            const cardOffset = card.position().left + carousel.scrollLeft();
+            carousel.animate({ scrollLeft: cardOffset - 20 }, 300);
+        }
+
+        function showBookingModal(doctorName) {
+            $('#booking-doctor').val(doctorName);
+            $('#booking-date').val(new Date().toISOString().split('T')[0]);
+            $('#booking-modal').removeClass('hidden');
+        }
+
+        function handleBookingSubmit(event) {
+            event.preventDefault();
+            
+            const appointment = {
+                doctor: document.getElementById('booking-doctor').value,
+                patientName: document.getElementById('booking-patient-name').value.trim(),
+                date: document.getElementById('booking-date').value,
+                time: document.getElementById('booking-time').value,
+                reason: document.getElementById('booking-reason').value.trim(),
+                bookedAt: new Date().toISOString()
+            };
+
+            if (!appointment.patientName || !appointment.date || !appointment.time) {
+                if (typeof showToast === 'function') {
+                    showToast('Please fill patient name, date and time.', 'error');
+                } else {
+                    alert('Please fill patient name, date and time.');
+                }
+                return;
+            }
+
+            let appointments = [];
+            if (typeof getFromStorage === 'function') {
+                appointments = getFromStorage('appointments', []);
+            } else {
+                const raw = localStorage.getItem('appointments');
+                appointments = raw ? JSON.parse(raw) : [];
+            }
+            appointments.push(appointment);
+            if (typeof saveToStorage === 'function') {
+                saveToStorage('appointments', appointments);
+            } else {
+                localStorage.setItem('appointments', JSON.stringify(appointments));
+            }
+
+            if (typeof trackEvent === 'function') {
+                trackEvent('appointment_booked', { doctor: appointment.doctor });
+            }
+            if (typeof showToast === 'function') {
+                showToast('Appointment booked successfully!', 'success');
+            } else {
+                alert('Appointment booked successfully!');
+            }
+
+            document.getElementById('booking-modal').classList.add('hidden');
+            document.getElementById('booking-form').reset();
+        }
+    </script>
+</body>
+</html>
+

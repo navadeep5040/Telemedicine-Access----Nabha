@@ -1,0 +1,207 @@
+{
+  "medicines": [
+    {
+      "id": "MED001",
+      "name": "Paracetamol 500mg",
+      "category": "Pain Relief",
+      "stock": 150,
+      "price": 25,
+      "available": true,
+      "description": "For fever and mild to moderate pain"
+    },
+    {
+      "id": "MED002",
+      "name": "Amoxicillin 250mg",
+      "category": "Antibiotic",
+      "stock": 0,
+      "price": 45,
+      "available": false,
+      "description": "Broad-spectrum antibiotic for bacterial infections"
+    },
+    {
+      "id": "MED003",
+      "name": "Metformin 500mg",
+      "category": "Diabetes",
+      "stock": 80,
+      "price": 35,
+      "description": "For type 2 diabetes management"
+    },
+    {
+      "id": "MED004",
+      "name": "Amlodipine 5mg",
+      "category": "Cardiac",
+      "stock": 120,
+      "price": 40,
+      "available": true,
+      "description": "For hypertension and angina"
+    },
+    {
+      "id": "MED005",
+      "name": "Omeprazole 20mg",
+      "category": "Gastrointestinal",
+      "stock": 0,
+      "price": 50,
+      "available": false,
+      "description": "For acid reflux and stomach ulcers"
+    },
+    {
+      "id": "MED006",
+      "name": "Cetirizine 10mg",
+      "category": "Allergy",
+      "stock": 200,
+      "price": 20,
+      "available": true,
+      "description": "For allergies and hay fever"
+    },
+    {
+      "id": "MED007",
+      "name": "Salbutamol Inhaler",
+      "category": "Respiratory",
+      "stock": 60,
+      "price": 180,
+      "available": true,
+      "description": "Relief for acute asthma symptoms"
+    },
+    {
+      "id": "MED008",
+      "name": "Losartan 50mg",
+      "category": "Cardiac",
+      "stock": 90,
+      "price": 70,
+      "available": true,
+      "description": "Angiotensin receptor blocker for hypertension"
+    },
+    {
+      "id": "MED009",
+      "name": "Atorvastatin 20mg",
+      "category": "Lipid Control",
+      "stock": 110,
+      "price": 85,
+      "available": true,
+      "description": "Helps lower cholesterol levels"
+    },
+    {
+      "id": "MED010",
+      "name": "Clopidogrel 75mg",
+      "category": "Cardiac",
+      "stock": 45,
+      "price": 95,
+      "available": true,
+      "description": "Antiplatelet agent post cardiac events"
+    },
+    {
+      "id": "MED011",
+      "name": "Insulin Glargine",
+      "category": "Diabetes",
+      "stock": 25,
+      "price": 520,
+      "available": true,
+      "description": "Long-acting insulin for glycemic control"
+    },
+    {
+      "id": "MED012",
+      "name": "Azithromycin 500mg",
+      "category": "Antibiotic",
+      "stock": 0,
+      "price": 120,
+      "available": false,
+      "description": "Macrolide antibiotic for respiratory infections"
+    },
+    {
+      "id": "MED013",
+      "name": "Levothyroxine 50mcg",
+      "category": "Endocrine",
+      "stock": 140,
+      "price": 60,
+      "available": true,
+      "description": "Thyroid hormone replacement therapy"
+    },
+    {
+      "id": "MED014",
+      "name": "Gabapentin 300mg",
+      "category": "Neurology",
+      "stock": 70,
+      "price": 150,
+      "available": true,
+      "description": "For neuropathic pain and seizures"
+    },
+    {
+      "id": "MED015",
+      "name": "Diclofenac Gel 1%",
+      "category": "Orthopedic",
+      "stock": 130,
+      "price": 95,
+      "available": true,
+      "description": "Topical anti-inflammatory for joint pain"
+    },
+    {
+      "id": "MED016",
+      "name": "Timolol Eye Drops",
+      "category": "Ophthalmic",
+      "stock": 35,
+      "price": 150,
+      "available": true,
+      "description": "For glaucoma and ocular hypertension"
+    }
+  ],
+  "patients": [
+    {
+      "patientId": "PAT001",
+      "name": "Rajesh Kumar",
+      "age": 45,
+      "bloodGroup": "O+",
+      "visitHistory": [
+        {
+          "date": "2024-01-15",
+          "doctor": "Dr. Priya Sharma",
+          "diagnosis": "Hypertension",
+          "prescription": ["Amlodipine 5mg", "Paracetamol 500mg"]
+        },
+        {
+          "date": "2024-02-20",
+          "doctor": "Dr. Priya Sharma",
+          "diagnosis": "Follow-up - BP stable",
+          "prescription": ["Amlodipine 5mg"]
+        }
+      ],
+      "doctorNotes": "Patient responding well to medication. Regular monitoring required."
+    },
+    {
+      "patientId": "PAT002",
+      "name": "Sunita Devi",
+      "age": 38,
+      "bloodGroup": "B+",
+      "visitHistory": [
+        {
+          "date": "2024-01-10",
+          "doctor": "Dr. Amit Patel",
+          "diagnosis": "Type 2 Diabetes",
+          "prescription": ["Metformin 500mg", "Regular exercise"]
+        }
+      ],
+      "doctorNotes": "Newly diagnosed. Patient education provided. Next follow-up in 3 months."
+    },
+    {
+      "patientId": "PAT003",
+      "name": "Vikram Singh",
+      "age": 52,
+      "bloodGroup": "A+",
+      "visitHistory": [
+        {
+          "date": "2024-02-25",
+          "doctor": "Dr. Anjali Mehta",
+          "diagnosis": "Seasonal Allergy",
+          "prescription": ["Cetirizine 10mg"]
+        }
+      ],
+      "doctorNotes": "Mild allergic reaction. Medication prescribed for 7 days."
+    }
+  ],
+  "pharmacy": {
+    "name": "Nabha Medical Store",
+    "contact": "+91-98765-43210",
+    "hours": "9:00 AM - 9:00 PM",
+    "address": "Main Street, Nabha, Punjab"
+  }
+}
+
